@@ -227,3 +227,5 @@ public/index.json
 public/
 resources/_gen/
 .hugo_build.lock
+.idea/
+yeardream2026-main/

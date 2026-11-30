@@ -10,7 +10,7 @@ weight: 5
 #### 객체
 - 프로퍼티, 메서드로 구성. 
 - 키-값 형태로 데이터 저장. 
-- 여러종류의 데이터 타입 삽입 가능.
+- 여러 종류의 데이터 타입 삽입 가능.
 [실습코드 1]
 ```
 <html>
@@ -54,7 +54,7 @@ weight: 5
 </html>
 ```
 
-#### undefinde, null
+#### undefined, null
 - undefined : 변수 안에 데이터를 저장하지 않은 상태
 - null : 개발자가 의도적으로 변수가 비어 있음을 나타낸 상태
 
@@ -73,7 +73,7 @@ weight: 5
     <script>
         // 문자열 -> 문자 + 배열
         // 문자 배열을 다루는 오브젝트
-        // 소속된 프로퍼티(속성)과 메서드가 존재 한다.
+        // 소속된 프로퍼티(속성)과 메서드가 존재한다.
         var str = 'Hello World';
         console.log(str.length);
         console.log(str[0]);//배열 개념이므로 인덱스가 존재한다.
@@ -98,7 +98,7 @@ weight: 5
     </body>
     <script>
         var fruits = ['사과', '바나나', '포도', '배', '오렌지', '복숭아'];
-        var result; // undefined == null point Exception
+        var result; // undefined == null pointer Exception
 
         console.log(fruits);
         console.log(result);
@@ -131,9 +131,9 @@ weight: 5
         var idx = fruits.indexOf('수박'); //바나나
         console.log('수박이 있는 위치 : ', idx); // -1 <- 더이상 없다.
 
-        // splice() - 원복을 건드린다. 추가/수정/삭제가 모두 가능.
+        // splice() - 원본을 건드린다. 추가/수정/삭제가 모두 가능.
         // x번 인덱스 포함, n개 삭제;
-        fruits.splice(2, 2); //2번 인덱스인 포로를 포함 2개 삭제. 
+        fruits.splice(2, 2); //2번 인덱스인 포도를 포함 2개 삭제. 
         console.log(fruits.join(','));
 
         // x번 인덱스 포함, n개 삭제, 넣을 값,....
@@ -147,7 +147,7 @@ weight: 5
     </script>
 </html>
 ```
-#### Math의 수학 연산 매서드와 문자를 숫자로 변환하는 메서드
+#### Math의 수학 연산 메서드와 문자를 숫자로 변환하는 메서드
 - 자세한 내용은 아래 소스 주석을 참조.
 ```
 <html>
@@ -304,7 +304,7 @@ weight: 5
             console.log('1.목록에 있는 메뉴를 선택하세요 : '+ menu.join(','));
             alert('1.목록에 있는 메뉴를 선택하세요 : '+ menu.join(','))
         }else{
-            //back tic 문자 '`' : f-string과 같은 효과
+            //backtick 문자 '`' : f-string과 같은 효과
             console.log(`${menu[idx]}가 나왔습니다.`);
             alert(`${menu[idx]}가 나왔습니다.`);
         }
@@ -353,13 +353,13 @@ weight: 5
         // 2. for each - 문자열에도 사용할 수 없다.
         //arr.forEach(function(item, idx){
         //    console.log(item, idx)
-        //    if(idx==3){ // 중간에 break로 멈출수가 없다.
+        //    if(idx==3){ // 중간에 break로 멈출 수가 없다.
         //        break;
         //    }
         //});
 
         // 3. for of - index가 없으며, 시작점 지정이 안된다.
-        var idx = 0; //인텍스를 사용하고 싶다면 직접 만들어 사용.
+        var idx = 0; //인덱스를 사용하고 싶다면 직접 만들어 사용.
         for (var item of arr) {
             console.log(item);
             if(item == 3){ //break 가능
@@ -409,7 +409,7 @@ weight: 5
 
         // do while : 일단 실행하고 반복 여부를 체크.
         // do while 은 조건이 만족하지 않아도 한번은 실행하게 하고 싶을 경우.
-        // 버스 내릴대 버스 태그
+        // 버스 내릴 때 버스 태그
         cnt = 11
         do {
             console.log(`${cnt}회 사용`);

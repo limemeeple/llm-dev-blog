@@ -28,7 +28,7 @@ weight: 2
         <!-- href="이동할 링크" target="열리는 창" -->
         <!-- _blank:새창 / _self:자기창(기본이기 때문에 생략 가능) -->       
         <a href="https://www.naver.com">네이버</a>
-        <!-- a태그로 감싸면  이미지를 눌러도 해당 링크로 이동 가능 하다.-->
+        <!-- a태그로 감싸면 이미지를 눌러도 해당 링크로 이동 가능하다.-->
         <a href="https://yeardream2026.elice.io/" target="_blank">
             <img alt="엘리스 회사 로고" src="elice_logo.png"/>
         </a>
@@ -63,7 +63,7 @@ weight: 2
 </ol>
 ```
 - &lt;ol&gt; 태그 : 순서가 있는 리스트 생성.
-- &lt;li&gt; 태그 : <\ol>과<\Ul>의 각 항목을 나열할 때 사용.
+- &lt;li&gt; 태그 : &lt;ol&gt;과 &lt;ul&gt;의 각 항목을 나열할 때 사용.
 
 #### &lt;ul&gt; 태그
 ```
@@ -73,10 +73,10 @@ weight: 2
   <li>메뉴 3</li>
 </ul>
 ```
-<\ul> 태그 : 순서가 없는 리스트 생성.
+&lt;ul&gt; 태그 : 순서가 없는 리스트 생성.
 
 [tip]
-VSCODE 에서 alt + 태그 클릭 하면 클릭한 애들 끼리 바로 바꿀 수 있다.
+VSCODE 에서 alt + 태그 클릭 하면 클릭한 애들끼리 바로 바꿀 수 있다.
 
 #### &lt;h&gt;, &lt;p&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;ul&gt; 태그 실습
 ```
@@ -130,7 +130,7 @@ VSCODE 에서 alt + 태그 클릭 하면 클릭한 애들 끼리 바로 바꿀 �
 #### &lt;header&gt;, &lt;nav&gt; 태그
 ```
 <header>  <!-- 상단영역 -->
-  <nav>   <!-- 메뉴열역 -->
+  <nav>   <!-- 메뉴영역 -->
     ....
   </nav>
 </header>
@@ -152,7 +152,7 @@ VSCODE 에서 alt + 태그 클릭 하면 클릭한 애들 끼리 바로 바꿀 �
 ```
 <footer>
   <div>
-    <p>주소 : 대정광역시 유성구 문지로 193 KAIST</p>
+    <p>주소 : 대전광역시 유성구 문지로 193 KAIST</p>
     <p>이메일 : contact@elice.io</p>
   </div>
 </footer>
@@ -181,7 +181,7 @@ VSCODE 에서 alt + 태그 클릭 하면 클릭한 애들 끼리 바로 바꿀 �
                 </ul>   
             </nav>
         </header>
-        <!--사이트의 주요 내용, 컨테츠가 있는 부분-->
+        <!--사이트의 주요 내용, 컨텐츠가 있는 부분-->
         <main role="main">
             <!--1개 이상 아티클이 main을 이룬다.-->
             <article>
@@ -333,7 +333,7 @@ VSCODE 에서 alt + 태그 클릭 하면 클릭한 애들 끼리 바로 바꿀 �
 ```
 
 ### 부모 자식 관계
-- 띄워 쓰기를 하면 부모 자식 관계가 형성 된다.
+- 띄어쓰기를 하면 부모 자식 관계가 형성 된다.
 - 해당 부모 아래의 태그에만 적용 된다.
 ```
 <!DOCTYPE html>

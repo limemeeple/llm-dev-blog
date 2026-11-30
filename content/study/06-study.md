@@ -27,6 +27,7 @@ weight: 6
   - HTML 이벤트 핸들러 추가
 
 [HTML 요소의 선택]
+
 |메서드 사용 예시|설명|
 |---|---|
 |document.getElementById("box")|해당 아이디의 요소를 선택|
@@ -34,6 +35,7 @@ weight: 6
 |document.getElementsByName("email")|해당 name 속성값을 가지는 요소를 모두 선택|
 |document.querySelectorAll("ul > li")| 해당 CSS 선택자로 선택되는 요소를 모두 선택|
 |document.querySelector("header > #title")|해당 CSS 선택자로 선택되는 요소 중 첫 번째 요소 선택|
+
 [실습코드]
 ```
 <!DOCTYPE html>
@@ -75,9 +77,9 @@ weight: 6
 |메서드 사용 예시|설명|
 |---|---|
 |요소.style.스타일속성 = "200px"| 요소의 스타일 조회 및 변경|
-|요소.innerHTML = "<li><sapn>hello</span></li>"| 요소 하위의 HTML 조회 및 변경|
+|요소.innerHTML = "<li><span>hello</span></li>"| 요소 하위의 HTML 조회 및 변경|
 |요소.innerText = "Hello Elice"| 요소 하위의 텍스트 조회 및 변경|
-|요소.getAttrubute("placeholder") &#10; 요소.setAttribute("min", "20")| 요소의 HTML 속성 조회 및 변경|
+|요소.getAttribute("placeholder") &#10; 요소.setAttribute("min", "20")| 요소의 HTML 속성 조회 및 변경|
 |요소.classList = "button button--red"|요소의 class 수정|
 
 [실습 코드]
@@ -113,7 +115,7 @@ weight: 6
 </html>
 ```
 - 'createElement'로 생성된 노드는 처음엔 자바스크립트 상에서만 존재한다.
-- 화면에 보여지기 위해 'appendChild'등을 통해 DOM 추가 되어야 한다.
+- 화면에 보여지기 위해 'appendChild' 등을 통해 DOM에 추가되어야 한다.
 
 ### HTML 이벤트 핸들러 추가
 [요소의 여러 이벤트에 대해 이벤트 핸들러 연결]
@@ -140,7 +142,7 @@ function handler(){...}
 
 #### 이벤트 핸들러 등록 - HTML 속성
 - HTML 요소의 'on이벤트명' 속성에 동작 추가하는 방법
-- HTML 코드에 JS 코드가 포함되는 방식으로, 권장 되지는 않는다.
+- HTML 코드에 JS 코드가 포함되는 방식으로, 권장되지는 않는다.
 ```
 <button onclick="handleClick()">Click Event</button>
 
@@ -175,7 +177,7 @@ button.onclick= function(){ console.log("button clicked");}
         <!-- 한 요소에 여러 이벤트를 추가할 수도 있다. -->
         <div onmouseover="mouseEvt('over')" onmouseout="mouseEvt('out')"></div>
         <br/>
-        <!-- inline 속성을 갖은 div : 특정 문자열을 지정할때 사용-->
+        <!-- inline 속성을 가진 div : 특정 문자열을 지정할때 사용-->
         <h3>오늘의 날짜 : <span id="demo"></span></h3>
         <input type="button" onclick="getDay()" value="날짜 추출"/>
         <br/>
@@ -231,7 +233,7 @@ button.onclick= function(){ console.log("button clicked");}
 ```
 
 #### 이벤트 핸들러 등록 - addEventListener
-- 첫 번째 인수로 '이벤트명' 전달, (on을 붙이지 않음) 두 번재 인수로 핸들러 함수 전달.
+- 첫 번째 인수로 '이벤트명' 전달, (on을 붙이지 않음) 두 번째 인수로 핸들러 함수 전달.
 ```
 var button = document.getElementById("btn");
 
@@ -240,7 +242,7 @@ button.addEventListener("click", function(){
 });
 ```
 ### event 객체
-- 이벤트 핸드러 함수에 첫 번째 인수로 전달되는 객체 -> 해당 이벤트에 대한 정보와 기능 담겨 있다.
+- 이벤트 핸들러 함수에 첫 번째 인수로 전달되는 객체 -> 해당 이벤트에 대한 정보와 기능 담겨 있다.
 ```
 var button = document.getElementById("btn");
 
@@ -320,7 +322,7 @@ button.addEventListener("click", function(event){
 - 'event.target'프로퍼티를 통해 이벤트가 발생한 타겟 요소의 node 객체에 접근할 수 있다.
 
 #### event 객체 - preventDefault
-- form 태그에서 submit 버튼의 기본 도작은 form 제출 -> 새로고침
+- form 태그에서 submit 버튼의 기본 동작은 form 제출 -> 새로고침
 - 이 기본 동작을 막기 위해 event객체의 'event.preventDefault()'메서드 사용한다.
 
 [실습 코드]

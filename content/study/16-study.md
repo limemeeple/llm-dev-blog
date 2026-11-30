@@ -2,7 +2,7 @@
 title: "16. HuggingFace"
 date: 2026-09-01
 draft: false
-tags: ["huggingface", "", ""]
+tags: ["huggingface"]
 categories: ["STUDY"]
 summary: "이어드림2026 서비스 개발 수업 정리"
 weight: 16
@@ -55,14 +55,14 @@ class CustomClassifier(PreTrainedModel):
         # 영화 리뷰를 가지고 긍정/부정 등을 구분하는 것을 할 예정
         self.custom_head = nn.Sequential(                           # sequential : 안에 넣은 층들을 위에서 아래로 순서대로 통과 시킨다.
             nn.Linear(hidden_size,hidden_size//2), # 768 -> 384     # Linear : 입력 벡터에 가중치를 곱하고 더하는 층
-            nn.ReLU(),                                              # 활성함수. 음수는 0으로, 양수는 그대로 비선형성을 넣어주는 역활 
+            nn.ReLU(),                                              # 활성함수. 음수는 0으로, 양수는 그대로 비선형성을 넣어주는 역할 
             nn.Dropout(0.3),                                        # 30% 무작위 끄기(전교1등 재우기), 과적합을 막는 장치
             nn.Linear(hidden_size//2,2) #384 -> 2                 # 최종 출력 2개 = 부정/긍정 두 클래스
         )
 
         self.post_init() # 가중치 초기화
 
-    # model() 하면 forawrd() 가 실행 된다.
+    # model() 하면 forward() 가 실행 된다.
     def forward(self,input_ids, attention_mask=None):
         
         # 1. backbone 에 입력을 넣어서 결과를 받는다.
@@ -82,12 +82,12 @@ class CustomClassifier(PreTrainedModel):
         print(f'[cls] vector : {cls_vec}')
         
         # 3. 결과값 반환
-        # 반환값은 logit이라 부르면 아직 확률이 아닌 날것의 점수다.
+        # 반환값은 logit이라 부르며 아직 확률이 아닌 날것의 점수다.
         return  self.custom_head(cls_vec)  # shape: (배치크기, num_labels)
 
 # 2단계 : 토크나이저와 모델 준비
 model_id = "distilbert-base-uncased"
-# 토크나이저는 모델과 반드시 짝이 맞아야하기 때문에 같은 model_id를 쓴다.
+# 토크나이저는 모델과 반드시 짝이 맞아야 하기 때문에 같은 model_id를 쓴다.
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 
 # 해당 모델의 설계도를 불러옴
@@ -144,7 +144,7 @@ tokenizer.save_pretrained(save_path)
       ↓
    [부정 0.1, 긍정 0.9]
 ```
-#### 임배딩이란?
+#### 임베딩이란?
 - ***[CLS]vector 로 뽑아낸 768개의 숫자가 임베딩임.
 - 단어나 문장의 의미를 좌표로 표현한 것이라고 보면 됨.
 - 의미가 비슷한 문장은 좌표상 가까운 위치에 놓인다.
@@ -166,7 +166,7 @@ BERT 계열 모델은 입력 앞에 '[CLS]'라는 특수 토큰을 자동으로 
 'outputs.last_hidden_state[:, 0, :]'에서 '0'이 이 토큰의 위치다.
 
 #### Shape 읽는 습관
-AI 코드에서 가장 많이 만는 에러가 shape 불일치라고 한다. 
+AI 코드에서 가장 많이 만나는 에러가 shape 불일치라고 한다. 
 
 ```
 입력 문장 2개
@@ -183,6 +183,7 @@ logit               [2, 2]          문장마다 점수 2개
 ```
 
 'print(x.shape)'를 중간중간 찍어보는건 이 분야에서 아주 일반적인 디버깅 방식이다.
+
 ----------------------
 #### 데이터셋 다루기
 ```
@@ -191,7 +192,7 @@ logit               [2, 2]          문장마다 점수 2개
 from os import truncate
 
 # datasets : Hugging Face의 데이터셋 전용 라이브러리.
-#            transformers와 별개 패지라 따로 설치 해야 함.
+#            transformers와 별개 패키지라 따로 설치 해야 함.
 from datasets import load_dataset
 from transformers import AutoTokenizer
 
@@ -205,7 +206,7 @@ def token_func(ds):
     # truncation=True : 128토큰을 넘으면 뒤를 잘라낸다. 
     return tokenizer(ds['text'],truncation=True,max_length=128)
 
-if __name__ == '__main__': # 이름이 메인 이라면 실행 해라
+if __name__ == '__main__': # 이름이 메인이라면 실행해라
     # 병렬처리를 할때는 이 내용 자체를 메인 스레드가 실행하도록 설정해줘야 한다.
     # 1. HF 에서 데이터셋 불러오기
     dataset = load_dataset('stanfordnlp/imdb', split='train')
@@ -214,7 +215,7 @@ if __name__ == '__main__': # 이름이 메인 이라면 실행 해라
     # 2. 데이터 전처리
     # map : 모든 샘플에 함수를 적용해 '새 데이터셋'을 만든다. 원본은 그대로 두고 결과를 반환.
     encoded_ds = dataset.map(
-        token_func, # 해야할 일
+        token_func, # 해야 할 일
         batched=True, # 특정 단위로 작업을 몰아서 처리
         num_proc=4, # 사용할 스레드 수
         remove_columns=['text'], # 불필요한 컬럼 삭제
@@ -239,11 +240,11 @@ if __name__ == '__main__': # 이름이 메인 이라면 실행 해라
     )
     print(f'pos_ds : {pos_ds}')
 
-    # lengh 를 기준으로 sort
+    # length 를 기준으로 sort
     # 특정 컬럼 기준 정렬. reverse=True면 내림차순이다.
     sorted_ds = pos_ds.sort("length",reverse=True)
 
-    # select() : 특정갯수 n 개만 가져온다.
+    # select() : 특정 개수 n 개만 가져온다.
     top10_df = sorted_ds.select([0,1,2,3,4,5,6,7,8,9]) # range(10)
 
     # enumerate : 순번과 값을 함께 꺼내는 파이썬 내장 함수.
@@ -252,16 +253,17 @@ if __name__ == '__main__': # 이름이 메인 이라면 실행 해라
 ```
 #### datasets 라이브러리는 왜 따로 있나.
 - pandas로 CSV를 읽으면 되지 않을까? 생각할 수 있으나 AI 데이터는 규모가 다름. 그 많은 데이터셋을 메모리에 다 올릴 수 없다.
-- datasets는 Apache Arrow라는 형식을 쓴다. 핵심은 디스크에 둔채로 필요한 부분만 읽는것이다.
+- datasets는 Apache Arrow라는 형식을 쓴다. 핵심은 디스크에 둔 채로 필요한 부분만 읽는 것이다.
 - 메모리 매핑(memory-mapping)이라고 부르는 방식이다.
 
 #### 캐싱 - 두 번째 실행이 빠른 이유
 - map의 결과는 디스크에 자동 저장된다. 같은 함수에 같은 데이터일 경우 다시 계산하지 않고 캐시에서 읽는다.
 - 주의할 점은 함수 내용을 바꾸면 캐시도 갱신된다. 함수를 해시해서 비교하기 때문.
-- 반대로 함수는 그대로지만 결과가 이상하면 캐시가 오랜된 것일 수 있기 때문에 'load_from_cache_file=False'를 주거나 캐시 폴더를 비우면 된다.
+- 반대로 함수는 그대로지만 결과가 이상하면 캐시가 오래된 것일 수 있기 때문에 'load_from_cache_file=False'를 주거나 캐시 폴더를 비우면 된다.
 
 #### batched = True가 중요한 이유
 - 토크나이저는 Rust로 구현되어 있고, 여러 문장을 한 번에 처리할 때 내부적으로 병렬화 된다.
+
 | |처리방식|속도|
 |---|---|---|
 |batched=False|함수를 2.5만 번 호출|느림|
@@ -321,13 +323,13 @@ print(f'data : {ds[0]}')
 
 # HF 에 업로드
 # hf auth login --force
-REPO_ID = 'jihookuku/upload_test_ds'
+REPO_ID = '아이디/upload_test_ds'
 
-# 데이터를 parquest 형식으로 변환해 업로드한다.
+# 데이터를 parquet 형식으로 변환해 업로드한다.
 # 저장소가 없으면 자동으로 만들어 준다.
 # split="train" : 이 데이터가 train 분할이라고 표시해둔다.
-                  나중에 test를 따로 올리면 한 저장소에 두 split이 들어간다.
-# 기본은 공개(public) 저장소디. private=True를 주면 비공개가 된다.
+#                 나중에 test를 따로 올리면 한 저장소에 두 split이 들어간다.
+# 기본은 공개(public) 저장소다. private=True를 주면 비공개가 된다.
 ds.push_to_hub(REPO_ID,split="train")
 print(f'업로드 완료 : https://huggingface.co/datasets/{REPO_ID}')
 
@@ -337,6 +339,7 @@ print(f'업로드 완료 : https://huggingface.co/datasets/{REPO_ID}')
 ```
 #### Hub는 모델만 올리는 곳이 아니다.
 - Hugging Face에는 세 종류의 저장소가 있습니다.
+
 |종류|URL|올리는 것|
 |---|---|---|
 |모델|/모델이름|가중치, config|
@@ -355,7 +358,7 @@ print(f'업로드 완료 : https://huggingface.co/datasets/{REPO_ID}')
 ```
 # uv pip install evaluate scikit-learn
 # evaluate      :   Hugging Face의 평가지표 전용 라이브러리
-# scikit-learn  :   실제 계산은 이 라이브러리에서 한다. 그래서 둘다 설치해야 accuracy가 돌아간다.
+# scikit-learn  :   실제 계산은 이 라이브러리에서 한다. 그래서 둘 다 설치해야 accuracy가 돌아간다.
 import evaluate
 from markdown_it.rules_block import reference
 
@@ -380,15 +383,16 @@ print(result)
 accuracy = 맞힌 개수 / 전체 개수
 ```
 - 직관적으로 확인할 수 있으나 데이터가 한쪽으로 치우쳐져 있을 경우 무의미하다.
-- accuracy외 다른 지표들도 있다.
+- accuracy 외 다른 지표들도 있다.
+
 |지표|묻는 질문|
 |---|---|
-|accuracy|전체 중 몇개를 맞혔나|
-|precision|'맞다'고 한것 중 실제로 맞는 비율|
-|recall|실제 정답 중 몇개를 찾아냈나|
+|accuracy|전체 중 몇 개를 맞혔나|
+|precision|'맞다'고 한 것 중 실제로 맞는 비율|
+|recall|실제 정답 중 몇 개를 찾아냈나|
 |f1|precision과 recall의 조화 평균|
 
-#### 여러 지표를 한번에 쓰는법
+#### 여러 지표를 한 번에 쓰는 법
 ```
 clf_metrics = evaluate.combine(['accuracy', 'f1', 'precision', 'recall'])
 
@@ -397,4 +401,4 @@ result = clf_metrics.compute(
     references = [0, 1, 0, 0]
 )
 ```
-'combine'으로 묶으면 한번에 계산된다.
+'combine'으로 묶으면 한 번에 계산된다.

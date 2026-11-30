@@ -96,9 +96,9 @@ export default function Layout({children}){
 // npm install react-bootstrap bootstrap
 // 패키지를 두 개 설치한 이유는
 // bootstrap -> css 파일 (실제 색상, 여백, 모양을 담당)
-// react-bootstrap -> 그 css를 쓴ㄴ React  컴포넌트들
+// react-bootstrap -> 그 css를 쓰는 React 컴포넌트들
 
-// react-bootstrap은 css를 자동으로 넣어주지 않음으로 추가.
+// react-bootstrap은 css를 자동으로 넣어주지 않으므로 추가.
 import "bootstrap/dist/css/bootstrap.min.css"
 import {Button, ButtonToolbar} from "react-bootstrap";
 
@@ -129,7 +129,7 @@ export default function MainPage(){
 |CSS 파일|직접 import 필요|불필요|
 |서버 컴포넌트|대부분 가능|'use client'필요|
 |커스터마이징|CSS 변수/클래스|theme 객체|
-- 한 프로젝트에서 둘이 같이 쓰지 않도록 주의 하자. 스타일 충돌과 번들 크기 상승이 일어난다.
+- 한 프로젝트에서 둘이 같이 쓰지 않도록 주의하자. 스타일 충돌과 번들 크기 상승이 일어난다.
 ---
 ### chart
 ### <src/app/bar/page.jsx>
@@ -154,7 +154,7 @@ export default function BarChartPage(){
                         {data:['1분기', '2분기', '3분기', '4분기'], scaleType:'band'}
                     ]}/* x 축의 내용 */
 
-                    // MUI X Chars는 크기를 직접 줘야 그려진다.
+                    // MUI X Charts는 크기를 직접 줘야 그려진다.
                     width={500}
                     height={300}
 
@@ -215,7 +215,7 @@ export default function LineChartPage(){
                         
                         // curve: 점과 점을 잇는 방식.
                         // 'linear' - 직선
-                        // 'setp' - 계단 모양 
+                        // 'step' - 계단 모양 
                         // 'natural'/'monotoneX' - 부드러운 곡선
                         {data:[2, 5, 2, 8, 3, 1, 3], curve:"step"}
                     ]}
@@ -290,7 +290,7 @@ export default function PieChartPage(){
                         {value:20, label:'C영역'}
                        ],
                         innerRadius:20,     // 차트 안쪽 구멍
-                        outerRadius:100,    //외각 크기(outer-inner = 보여지는 파이)
+                        outerRadius:100,    //외곽 크기(outer-inner = 보여지는 파이)
                         paddingAngle:5,     //파이 영역별 간격
                         cornerRadius:10,    //파이 모서리 둥글기 정도
                         startAngle:30,      //시작 각도
@@ -449,21 +449,21 @@ export default function App(){
     return(
         <>
             {/* props를 넘기는 문법은 HTML 속성과 같은 모양이지만, 실제로는 함수 인자를 전달하는 것이다. 
-                Fisrt({item: "Third에 보내는 데이터"}) 를 호출하는 것이다.*/}
+                First({item: "Third에 보내는 데이터"}) 를 호출하는 것이다.*/}
             <First item={"Third에 보내는 데이터"}/>
             <Island item={"Island에 보내는 데이터"}/>
         </>
     );
 }
 
-// 비(분배)구조 할당 안썼음.
+// 비(분해)구조 할당 안 썼음.
 function First(props){
     return(
         <>
             <div>
                 First Componet / 거처가는 곳 1 : {props.item}
             </div>
-            {/* First는 이값을 쓰지도 않고 필요하지도 않지만 Third에게 전달하려면 반드시 거쳐야 한다. */}
+            {/* First는 이 값을 쓰지도 않고 필요하지도 않지만 Third에게 전달하려면 반드시 거쳐야 한다. */}
             <Second item={props.item}/>
         </>
     );
@@ -513,7 +513,7 @@ App
 ```
 - React 데이터는 '위에서 아래로만' 흐른다.(단방향)
 - 그래서 Third가 App의 값을 쓰려면 중간 컴포넌트들이 전부 이어줘야 한다.(직접 요청할 방법 없음.)
-- 여기서 알 수 있는 문제 점은?
+- 여기서 알 수 있는 문제점은?
   - 중간 컴포넌트가 자기와 무관한 props를 알고 있어야 한다.
   - 값 이름을 바꾸면 경로상의 모든 파일을 고쳐야 한다.
   - 5~6 단계 깊어지면 어디서 온 값인지 추적하기 어려워진다.
@@ -530,7 +530,7 @@ App
 import {createContext, useContext} from "react";
 
 // 공용 저장소를 만든다.
-// 컴포넌트 안에 두면 랜더링마다 새 Context가 만들어져서 연결이 끊길 수 있으므로 최상단에 둔다.
+// 컴포넌트 안에 두면 렌더링마다 새 Context가 만들어져서 연결이 끊길 수 있으므로 최상단에 둔다.
 // createContext('')의 인자는 '기본값'이다.
 // Provider로 감싸지 않은 컴포넌트가 useContext를 호출하면 이 값을 받는다.
 const DataContext = createContext(''); // 공용으로 사용할 저장소 생성.
@@ -549,7 +549,7 @@ export default function App(){
     );
 }
 
-// 비(분배)구조 할당 안썼음.
+// 비(분해)구조 할당 안 썼음.
 
 const First = () =>(<><div>First Componet</div><Second/></>);
 
@@ -567,8 +567,8 @@ const Second = () => (<><div>Second Component</div><Third/></>);
 
 
 const Third = () => {
-    // First -> Second를 거쳐 3단계 아래인데도 한줄로 값을 꺼낸다.
-    // data_flow에서 했던 것 처럼 중계하던 부분이 다 사라졌다.
+    // First -> Second를 거쳐 3단계 아래인데도 한 줄로 값을 꺼낸다.
+    // data_flow에서 했던 것처럼 중계하던 부분이 다 사라졌다.
     const data = useContext(DataContext);
     return(<><div>Third Component / 도착지:{data}</div></>)
 };
@@ -610,7 +610,7 @@ export default function App(){
           </PostContext.Provider>
 
           {/* Provider를 두 개로 분리한 이유는 하나로 합칠 경우 
-              cnt가 바뀔 때 UserComp가지 재렌더링 되기 때문이다. 
+              cnt가 바뀔 때 UserComp까지 재렌더링 되기 때문이다. 
               관심사별로 나누는게 좋다.*/}
           <UserContext.Provider value={{info:info, setInfo:setInfo}}>
                <UserComp/>
@@ -655,19 +655,20 @@ export default function PostComp(){
 }
 ```
 #### useMemo
-- 비싼 계산 결과를 기억해뒀다가 재사용 하는 훅.
-- React 컴포넌트는 상태가 바뀔 때마다 함수 전체가 처음부터 다시 실행 됨. 하지만 useMemo를 사용하면 의존성 배열에 있는 값이 바뀌었을 때만 함수를 실행 함. 안 바뀌었을 경우 지난번 결과를 꺼내 사용함.
+- 비싼 계산 결과를 기억해뒀다가 재사용하는 훅.
+- React 컴포넌트는 상태가 바뀔 때마다 함수 전체가 처음부터 다시 실행됨. 하지만 useMemo를 사용하면 의존성 배열에 있는 값이 바뀌었을 때만 함수를 실행함. 안 바뀌었을 경우 지난번 결과를 꺼내 사용함.
 - 문법
 ```
-const 결과 = useMoemo(() => 계산, [의존성])
+const 결과 = useMemo(() => 계산, [의존성])
 ```
 - 같은 객체를 계속 쓰기 위해서도 쓰인다.(참조 고정)
-- 쓰기 좋을때와 쓰면 안될때
-|쓰기 좋을때|쓰면 안될때|
+- 쓰기 좋을 때와 쓰면 안 될 때
+
+|쓰기 좋을 때|쓰면 안 될 때|
 |----|----|
-|정렬,필터,집계 같은 계산이 실제로 무거울때|단순계산(a+b, arr.length)|
-|Context의 value에 객체를 넣을때|원시값을 반환할 때|
-|React.momo로 감싼 자식에게 객체나 배열을 넘길때|그냥 최적화니깐 붙이려고 할때(목적없이)| 
+|정렬,필터,집계 같은 계산이 실제로 무거울 때|단순계산(a+b, arr.length)|
+|Context의 value에 객체를 넣을 때|원시값을 반환할 때|
+|React.memo로 감싼 자식에게 객체나 배열을 넘길 때|그냥 최적화니깐 붙이려고 할 때(목적없이)| 
 - 의존성 배열을 매번 비교해야 하고, 이전 값을 메모리에 들고 있어야 하기 때문에 가벼운 계산에 붙이면 손해이다.
 
 

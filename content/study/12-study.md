@@ -7,7 +7,7 @@ categories: ["STUDY"]
 summary: "이어드림2026 서비스 개발 수업 정리"
 weight: 12
 ---
-***코드에 주석으로 내용 첨부**
+**코드에 주석으로 내용 첨부**
 ### <index.html>
 ```
 <!doctype html>
@@ -24,7 +24,7 @@ weight: 12
   </body>
 </html>
 ```
-- React 앱은 HTML 파일이 딱 하나이며 나머지는 전부 JavaScript 가 만들어서 그 안에 채워 넣는다.(SPA = Single Page Apllication)
+- React 앱은 HTML 파일이 딱 하나이며 나머지는 전부 JavaScript 가 만들어서 그 안에 채워 넣는다.(SPA = Single Page Application)
 
 
 ### <src/main.jsx>
@@ -36,18 +36,19 @@ import App from './App.jsx'
 // id="root" 인 요소를 가져와 뭘 그린다?
 createRoot(document.getElementById('root')).render(
   <StrictMode> {/*엄격 모드 : 문법 검사를 정석적으로 함*/}
-    <App />     {/*<App/> 은 App 함수(클래스) 컴포넌트를 가져온것*/}
+    <App />     {/*<App/> 은 App 함수(클래스) 컴포넌트를 가져온 것*/}
   </StrictMode>,
 )
 ```
 - import의 중괄호 차이는 가져오는 쪽이 아니라 내보내는 쪽에서 결정한다.
-- App.jsx에는 'export default App'이라고 되어 있고 default는 파일당 하나이다. 가져오는게 명확하기 때문에 중괄호를 쓰지 않는다.
-- react-dom/client 같이 안에 여러 기능이 들어있을 경우 여러기능 중 하나를 찍어서 가져오기 때문에 중괄호가 필요하다.
+- App.jsx에는 'export default App'이라고 되어 있고 default는 파일당 하나이다. 가져오는 게 명확하기 때문에 중괄호를 쓰지 않는다.
+- react-dom/client 같이 안에 여러 기능이 들어있을 경우 여러 기능 중 하나를 찍어서 가져오기 때문에 중괄호가 필요하다.
 ```
 import { createRoot } from 'react-dom/client'   // 중괄호 O
 import App from './App.jsx'                     // 중괄호 X
 ```
 - CSS를 import 해서 사용한다(import './index.css'). 가져온 값을 쓰지 않으니 'from'없이 경로만 적는다.
+
 <createRoot(document.getElementById('root')).render(...)>
 ```
 document.getElementById('root')   // 1. 아까 그 빈 div를 찾아온다
@@ -72,16 +73,16 @@ function App() {
   return (<>{html}</>);
 }
 
-// App.jsx 에서는 기본으로  App 함수를 내보낸다.
+// App.jsx 에서는 기본으로 App 함수를 내보낸다.
 export default App
 ```
 - 컴포넌트는 JSX를 반환하는 함수이다.
-- 컴포넌트는 이름이 대문자로 시작해야하고 JSX를 반환해야 한다.
+- 컴포넌트는 이름이 대문자로 시작해야 하고 JSX를 반환해야 한다.
 ```
  let html = <h3>Hello, React.js</h3>;
 ```
 - 위 코드를 보면 HTML을 변수에 넣는다고 볼 수 있으나 HTML이 아닌 화면에 붙이기 전까지는 JavaScript 객체이다.
-- 객체이기 때문에 변수에 담을 수 있으며 배열에도 넣을 수 있고 함수 인자로 넘길수도 있다.
+- 객체이기 때문에 변수에 담을 수 있으며 배열에도 넣을 수 있고 함수 인자로 넘길 수도 있다.
 
 ```
 function App() {
@@ -92,7 +93,7 @@ function App() {
   return message
 }
 ```
-- 조건에 따라 다른 화면ㅇ르 보여주는 것도 자연스럽게 가능하다.
+- 조건에 따라 다른 화면을 보여주는 것도 자연스럽게 가능하다.
 - JSX 안에서 '{}' 중괄호는 "여기서부터는 JavaScript다"라는 신호이다.
 - 중괄호 안에는 값이 되는 것은 다 들어갈 수 있다.
 ```
@@ -101,7 +102,7 @@ function App() {
 <h3>{user.name}</h3>          // 객체 속성
 <h3>{getName()}</h3>          // 함수 호출 결과
 ```
-- &lt;&gt;...&lt;/&gt;의 경우 여러 개를 반환할 수 없기 떄문에 화면에 남지 않는 해당 태그로 감싼다.
+- &lt;&gt;...&lt;/&gt;의 경우 여러 개를 반환할 수 없기 때문에 화면에 남지 않는 해당 태그로 감싼다.
 ```
 // 두 개를 반환하려고 해 에러 발생.
 return(
@@ -149,6 +150,7 @@ app/blog/[...slug]/page.js  =>  뒤에 오는 거 전부 받음
 ```
 
 - 받아지는 모양
+
 |접속 주소|[slug]|[...slug]|
 |---|---|---|
 |/blog|매칭안됨|매칭안됨|
@@ -156,11 +158,11 @@ app/blog/[...slug]/page.js  =>  뒤에 오는 거 전부 받음
 |/blog/food/11|매칭안됨|["food", "11"]|
 |/blog/food/korea/11|매칭안됨|["food", "korea", "11"]|
 
-- 핵심 차이 두가지
+- 핵심 차이 두 가지
   1. [slug]는 값이 문자열, [...slug]는 항상 배열이라 '.map'을 쓸 수 있다.
   2. [slug]는 칸이 정확히 1개일 때만 매칭, [...slug]는 1개 이상이면 다 매칭 가능.
 
-- 대괄호 두겹은 어떨까?
+- 대괄호 두 겹은 어떨까?
 ```
 app/blog/[[...slug]]/page.js  =>  /blog 까지 포함해서 전부 받음
 ```
@@ -196,8 +198,8 @@ export default async function Page(props){
 }
 ```
 
-- Next.js App Router에서 page.jsx의 함수는 직접 호출하는게 아닌 Next가 대신 호출 해준다. 그때 Next가 넣어주는 인자가 **props다.
-- props에 들어오는건 두개다.
+- Next.js App Router에서 page.jsx의 함수는 직접 호출하는 게 아닌 Next가 대신 호출해 준다. 그때 Next가 넣어주는 인자가 **props**다.
+- props에 들어오는 건 두 개다.
 ```
 props = {
   params:       Promise<{ ... }>, // 경로에서 뽑은 값 => /blog/[...slug]
@@ -259,7 +261,7 @@ export default function Page(){
         /*
          *  절대경로 : /src -> 서버의 메인을 중심으로
          *  상대경로 : ./src, src -> 현재위치를 기준으로
-         *  ./는 현재 위치, ../ 현재 위치에서 한단계 위
+         *  ./는 현재 위치, ../ 현재 위치에서 한 단계 위
          */
         <div>
             <img src="/incheon.jpg" width={1027} height={768} alt="incheon image"/>
@@ -282,14 +284,14 @@ export default function Page(){
 public/incheon.jpg    =>    /incheon.jpg
 public/img/a.png      =>    /img/a.png
 ```
-- 상대 경로를 쓰면 안되는 이유
+- 상대 경로를 쓰면 안 되는 이유
 ```
 /blog 에서   ./incheon.jpg  =>  /incheon.jpg         // 우연히 맞음
 /blog/food 에서 ./incheon.jpg => /blog/incheon.jpg   // 깨짐
 ```
-상대 경로는 지금 보고 있는 URL 기준이기 때문에 페이지 마다 결과가 달라진다.
+상대 경로는 지금 보고 있는 URL 기준이기 때문에 페이지마다 결과가 달라진다.
 
-- 'img'는 서버가 파일을 그냥 내보내지만 'Image'는 아래와 같은 작업이 진행 된다.
+- 'img'는 서버가 파일을 그냥 내보내지만 'Image'는 아래와 같은 작업이 진행된다.
 ```
 브라우저 요청 => Next 서버가 가로챔
 => 1. 화면 크기에 맞게 리사이즈 
@@ -300,6 +302,7 @@ public/img/a.png      =>    /img/a.png
 ```
 
 < 차이표 >
+
 ||< img >|< Image >|
 |---|---|---|
 |파일크기|원본 그대로|자동 축소·변환|

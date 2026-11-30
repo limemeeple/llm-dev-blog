@@ -13,7 +13,7 @@ weight: 8
 - 핵심 내장 객체들의 기능을 이해하면, 실제 프로젝트에서 유용하게 활용할 수 있다.
 
 ### window
-- DOM document를 포함하는 브라우저 창을 나타내는 개체.
+- DOM document를 포함하는 브라우저 창을 나타내는 객체.
 - 현재 창의 정보를 얻거나, 창을 조작할 수 있다.
 [실습 코드]
 ```
@@ -61,13 +61,13 @@ function pritDocumentInfo(){
 
 ### Number
 - 자바 스크립트의 number 자료형을 감싸는 객체로, 유의미한 상수값, 숫자를 변환하는 메서드 등을 제공한다.
-- 'Number.toFixed' 메서드는 숫자의 소숫점 자릿수를 제어한다.
+- 'Number.toFixed' 메서드는 숫자의 소수점 자릿수를 제어한다.
 
 ### Math
 - 기본적인 수학 연산 메서드, 상수를 다루는 객체.
 - 'Math.max', 'Math.min'은 개별 숫자를 인자로 받아 각각 최대, 최솟값을 리턴한다.
-- 'Math.random'은 0에서 1사이의 float number을 랜덤으로 구한다.
-- 'Math.floor'는 소숫점 이하 숫자를 버린다.
+- 'Math.random'은 0에서 1사이의 float number를 랜덤으로 구한다.
+- 'Math.floor'는 소수점 이하 숫자를 버린다.
 [실습 코드]
 ```
 <html>
@@ -140,7 +140,7 @@ function pritDocumentInfo(){
 - 문자열을 조작하기 위한 여러 메서드를 포함한다.
 ```
 "hello".toUpperCase();           // 'HELLO'
-"Daiel,Kim,SW".split(',');       // [ 'Daniel, 'Kim', 'SW' ]
+"Daiel,Kim,SW".split(',');       // [ 'Daniel', 'Kim', 'SW' ]
 "Daiel,Kim,SW".replace(',', ' ') // 'Daniel Kim,SW'
 "Daiel,Kim,SW".includes("Kim");  // true
 "  Daiel,Kim,SW  ".trim();       // 'Daniel,Kim,SW'
@@ -150,7 +150,7 @@ function pritDocumentInfo(){
 ### JSON
 - 자바스크립트 객체를 직렬화 / 역직렬화 하는데 사용되는 객체.
   - 직렬화 : 객체 데이터를 다른 시스템에서도 사용할 수 있도록 바이트 스트림 형태의 연속적인 데이터로 변환하는 포맷 기술.
-  - 역직렬화 : 직렬화 된 데이터를 다시 원래의 객체 형태로 되돌린는 것.
+  - 역직렬화 : 직렬화 된 데이터를 다시 원래의 객체 형태로 되돌리는 것.
 - 데이터 통신 과정에서 자주 사용된다.
 [실습 코드]
 ```
@@ -170,7 +170,7 @@ function pritDocumentInfo(){
         <button onclick="add()">추가</button>
     </body>
     <script>
-        // Java Script Object Notion
+        // Java Script Object Notation
         let json = {
             name:'Daniel',
             age:12,
@@ -246,7 +246,7 @@ func2();
   - 블록 실행 이후에는 전역 실행 컨텍스트가 다시 전역 렉시컬 환경에 연결된다.
 
 - 5. 함수 코드 평가 -> 함수 실행 컨텍스트 & 렉시컬 환경 생성
-  - 함수 내의 선언문을 먼저 실행 시켜 렉시컬 환경에 기록(배개변수와 전달된 인수 포함)
+  - 함수 내의 선언문을 먼저 실행 시켜 렉시컬 환경에 기록(매개변수와 전달된 인수 포함)
   - 추가로 this 바인딩(추후 학습) 및 상위 스코프 연결을 진행
 
 - 6. 함수 코드 실행 -> 함수 렉시컬 환경 업데이트
@@ -304,7 +304,7 @@ func2();
         console.log('window', this); //외부에서는 최상위 객체인 window 객체가 this가 된다.
     
         //함수 에서 this 는?
-        //함수가 소속된 오브젝트가 없다면 this는 window를 가르키게 된다.
+        //함수가 소속된 오브젝트가 없다면 this는 window를 가리키게 된다.
         function outerfunction(){
             console.log('outer function : ', this);//window
             innerfunc();
@@ -335,7 +335,7 @@ func2();
         }
 
         // 강제로 함수에 특정 객체를 바인딩 시켜줌.
-        introduce.apply(hellobit);    // 바로실행, Apply -> Array : 매개변수를 담아 보내느 형식  
+        introduce.apply(hellobit);    // 바로실행, Apply -> Array : 매개변수를 담아 보내는 형식  
         introduce.call(caterlillar);  // 바로실행, Call -> Comma : 매개변수를 담아 보내는 형식
         // 바로 실행하지 않고 실행 가능한 함수를 반환.
         const func = introduce.bind(cheshire);
@@ -374,7 +374,7 @@ calculateAndSquare(3, 5, minus);  // 4
 
 #### this 바인딩과 콜백 함수
 - 해당 콜백 함수는 결국 특정 객체와 바인딩된 적이 없는 일반 함수 이므로, 전역 객체와 바인딩 된다.
-- 이를 해결하기 위해 'bind' 배서드를 사용하여 this와 직접 바인딩한다.
+- 이를 해결하기 위해 'bind' 메서드를 사용하여 this와 직접 바인딩한다.
 - 혹은 직접 바인딩 없이 화살표 함수를 활용하는 방법도 있다.
 [실습 코드]
 ```

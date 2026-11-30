@@ -23,7 +23,7 @@ export default function Page(){
 
     return(
         <div>
-            {/* 서버 컴포넌트가 클라이언트 컴포넌트에 'props'로 값을 내려누다.
+            {/* 서버 컴포넌트가 클라이언트 컴포넌트에 'props'로 값을 내려준다.
                 이때 넘기는 값은 직렬화(serialize) 가능해야 하는데 url은
                 문자열이라 문제없이 전달된다. */}
             <SendList url={url}/>
@@ -36,12 +36,12 @@ export default function Page(){
 ```
 // 이 파일의 컴포넌트들을 클라이언트 컴포넌트로 지정한다.
 // 브라우저에서 실행되므로 useState 같은 훅과 onClick 같은 이벤트를 쓸 수 있다.
-// 이 지시어는 반드시 파일 최 상단에 있어야 한다.
+// 이 지시어는 반드시 파일 최상단에 있어야 한다.
 'use client'
 
 import {useState} from "react";
 import axios from "axios";
-//useState는 client 에서만 사용 가능한다.
+//useState는 client 에서만 사용 가능하다.
 //next.js server와 client를 모두 다룬다.
 //그래서 컴포넌트 사용에 따라 어느 포지션인지 명시해줘야 한다.
 
@@ -54,7 +54,7 @@ export default function SendList({url}){
     // 버튼을 눌렀을 때 실행될 비동기 함수.
     const send = async function(){
 
-        // axios.get()은 Promise를 반환하므로 await로 응답이 올 때까지 기다려야한다.
+        // axios.get()은 Promise를 반환하므로 await로 응답이 올 때까지 기다려야 한다.
         // axios의 응답은 { data, status, headers, ...} 형태의 객체이고,
         // 실제 서버가 보낸 본문은 그중 data 안에 들어 있다.
         // 여기서는 구조 분해로 data만 꺼내 씁니다. 
@@ -93,25 +93,25 @@ function Post({list}){
 
     return(
         <ul>
-            {/* JSX에서 중괄호 안에 배열을 넣으면 각 요소가 순서대로 랜더링 된다.
-                단일 엘리먼트를 넣어도 그대로 렌더링되므로 두 경우 모두 동작 한다. */}
+            {/* JSX에서 중괄호 안에 배열을 넣으면 각 요소가 순서대로 렌더링 된다.
+                단일 엘리먼트를 넣어도 그대로 렌더링되므로 두 경우 모두 동작한다. */}
             {posts}
         </ul>
     );
 }
 ```
-#### axios.get()은 Promise를 반환하므로 await로 응답이 올 때까지 기다려야한다. 
-- 네트워크 요청은 경과가 오기까지 시간이 걸린다. 그런데 JavaScript는 싱글 스레드이기 때문에 응답이 올때까지 기다리게 되면 화면이 얼어 붙게 된다.
+#### axios.get()은 Promise를 반환하므로 await로 응답이 올 때까지 기다려야 한다. 
+- 네트워크 요청은 결과가 오기까지 시간이 걸린다. 그런데 JavaScript는 싱글 스레드이기 때문에 응답이 올 때까지 기다리게 되면 화면이 얼어붙게 된다.
 - 그래서 JS는 이렇게 동작한다.
-  - 요청은 보내놓고, 즉시 다음 줄로 넘어간다. 대신 결과를 받을 빈상자를 하나 줄고 간다.
+  - 요청은 보내놓고, 즉시 다음 줄로 넘어간다. 대신 결과를 받을 빈 상자를 하나 주고 간다.
   - 여기서 빈 상자가 'Promise'다.
-- await를 안쓰면 Promise 객체에는 data라는 속성 자체가 없으므로 undefined가 나온다.
-- awiat는 Promise 상자에 결과가 채워질 떄까지 함수의 진행을 멈추라는 뜻이다. 결과가 채워지면 상자를 열어서 안에 든 실제 응답 객체를 꺼내준다.
-- 여기서 중요한 점은 멈추는 건 send 함수 뿐이다.
+- await를 안 쓰면 Promise 객체에는 data라는 속성 자체가 없으므로 undefined가 나온다.
+- await는 Promise 상자에 결과가 채워질 때까지 함수의 진행을 멈추라는 뜻이다. 결과가 채워지면 상자를 열어서 안에 든 실제 응답 객체를 꺼내준다.
+- 여기서 중요한 점은 멈추는 건 send 함수뿐이다.
 - 정리하자면 await는 비동기로 도착할 값을 동기 코드처럼 꺼내쓰기 위한 문법이다.
 
 #### 구조 분해란?
-- 구조 분해(destructuring)는 객체나 배열안에서 필요한 값만 꺼내 변수로 만드는 문법이다.
+- 구조 분해(destructuring)는 객체나 배열 안에서 필요한 값만 꺼내 변수로 만드는 문법이다.
 
 ---
 ### 게시판 만들기
@@ -150,7 +150,7 @@ export default  function PostList({page}){
     const[posts, setPosts] = useState();
 
     // useEffect : 컴포넌트가 화면에 그려진 '직후' 실행되는 코드를 등록.
-    // 랜더링 도중이 아니라 랜더링이 끝난 뒤 실행되므로 여기서 setState를 호출하면 다시 렌더링이 일어남.
+    // 렌더링 도중이 아니라 렌더링이 끝난 뒤 실행되므로 여기서 setState를 호출하면 다시 렌더링이 일어남.
     // useEffect 에는 await async 사용 안됨.
     useEffect(function(){
 
@@ -158,7 +158,7 @@ export default  function PostList({page}){
         // 배열에 값을 넣으면 그 값이 바뀔 때마다 다시 실행. 
         axios.get('http://localhost/list/' + page).then(({data}) => {
             console.log(data); // 데이터를 받아온 다음
-            //html 태그로 만들어서 -> stat에 저장.
+            //html 태그로 만들어서 -> state에 저장.
             makeHtml(data);
         });
     },[]);
@@ -199,7 +199,7 @@ import axios from "axios";
 
 export default function Write(){
 
-    // 입력값 3개를 각가의 useState로 나누지 않고 객체 하나로 묶어서 관리.
+    // 입력값 3개를 각각의 useState로 나누지 않고 객체 하나로 묶어서 관리.
     // 필드가 많아질수록 이 방식이 관리하기 편함.
     const [info, setInfo] = useState({user_name:"", subject:"", content:""});
 
@@ -234,7 +234,7 @@ export default function Write(){
             <div className="header">
 
                 {/* value와 onChange가 한 쌍인 입력칸을 '제어 컴포넌트' 라고 한다.
-                    타이핑하면 onChage -> 상태변경 -> 재렌더링 -> 새 값 표시 순으로 진행된다. */}
+                    타이핑하면 onChange -> 상태변경 -> 재렌더링 -> 새 값 표시 순으로 진행된다. */}
                 <input type="text" name="user_name" value={info.user_name} placeholder="작성자" onChange={inputVal}/>
             </div>
             <div className="title">
@@ -253,8 +253,8 @@ export default function Write(){
 ```
 ### <src/app/detail/[slug]/page.jsx>
 ```
-//params : 경로 뒤에 오는 파라매터
-//searchParams : ? 뒤에 오는 파라매터
+//params : 경로 뒤에 오는 파라미터
+//searchParams : ? 뒤에 오는 파라미터
 //await async는 서버에서 사용 가능
 
 // [slug] 처럼 대괄호로 감싼 폴더명은 '동적 라우트'다.
@@ -366,7 +366,7 @@ export default function Layout({children}){
             <body>
             {/* 'children'에는 현재 URL에 해당하는 page.jsx가 표시됨.
                  '/' 면 로그인 페이지, '/write'면 글쓰기 페이지가 표시됨. 페이지가 바뀌어도 layout은
-                 다시 그려지지 않고 유지 된다.*/}
+                 다시 그려지지 않고 유지된다.*/}
                 {children}
             </body>
         </html>
@@ -394,7 +394,7 @@ export default function LoginPage(){
 
     // 로그인 화면에 진입하면 기존 인증 정보를 삭제한다.
     // sessionStorage는 브라우저에만 존재하므로 useEffect 안에 있어야 한다.
-    // 랜더링 본문에 두면 서버 빌드 시 sessionStorage is not definde 에러 발생한다.
+    // 렌더링 본문에 두면 서버 빌드 시 sessionStorage is not defined 에러 발생한다.
     useEffect(() => {
         sessionStorage.removeItem('id');
         sessionStorage.removeItem('token');
@@ -465,7 +465,7 @@ import Link from "next/link";
 // 크기 지정을 강제해서 이미지 로딩 중 화면이 밀리는 현상을 막아줌.
 import Image from "next/image";
 
-// Pagination 컴포넌트가 페이지 번호 버튼들을 알아서 그련준다.
+// Pagination 컴포넌트가 페이지 번호 버튼들을 알아서 그려준다.
 import {Pagination, Stack} from "@mui/material";
 
 //[slug] 동적 라우트, /list/1, /list/2 ... 등을 처리한다.
@@ -487,7 +487,7 @@ export default function ListPage({params}){
         // http://localhost/{id}/{page}
         // header: {Authorization:{jwt 토큰}}
 
-        // 로그인 할때 저장해둔 인증 정보를 꺼낸다.
+        // 로그인할 때 저장해둔 인증 정보를 꺼낸다.
         const id = sessionStorage.getItem('id');
         const token = sessionStorage.getItem('token');
 
@@ -499,7 +499,7 @@ export default function ListPage({params}){
                                         ,{headers:{Authorization:token}})
         console.log(data);
 
-        // 서버가 토큰을 검증한 결과 유효하지 않은 토큰일 경우 로그인 페이지로 이동 시킨다.
+        // 서버가 토큰을 검증한 결과 유효하지 않은 토큰일 경우 로그인 페이지로 이동시킨다.
         if(!data.loginYN){
             alert("로그인이 필요한 서비스 입니다.");
             location.href = "/";
@@ -552,10 +552,10 @@ export default function ListPage({params}){
                                     <Pagination
                                         count={pages} //전체 페이지 수
                                         color={'primary'} //선택한 색
-                                        variant={'outlined'} //외각 선
+                                        variant={'outlined'} //외곽선
 
                                         shape={'rounded'} //모양변경
-                                        siblingCount={1} //중간정도 왔을때 양쪽에 표시할 갯수
+                                        siblingCount={1} //중간정도 왔을때 양쪽에 표시할 개수
                                         onChange={function(evt, page){
                                             console.log(evt, page);
                                             //location.href = `/list/${page}`
@@ -609,14 +609,14 @@ export default function WritePage(){
         let file = e.target.files[0];
 
         // 업로드시킬 정보에 등록
-        // upload.push(file) 처럼 원본을 직접 수정하면 React가 변경을 감지 하지 못한다.
+        // upload.push(file) 처럼 원본을 직접 수정하면 React가 변경을 감지하지 못한다.
         setUpload([...upload, file]);
 
         //미리보기
         // 1. 파일을 읽을 리더 준비
         // 파일은 브라우저 메모리에 있는 바이너리라 그대로는 <img src>에 넣지 못한다.
         let reader = new FileReader();
-        reader.readAsDataURL(file); // 2.데이터를 base64 형식으로 읽어온다.(바니너리를 16진수 형태 문자로 읽음)
+        reader.readAsDataURL(file); // 2.데이터를 base64 형식으로 읽어온다.(바이너리를 16진수 형태 문자로 읽음)
         
         reader.onloadend = function(e){ // 3.파일을 다 읽었을 때
             console.log(e);// e.target.result를 Image 태그에 넣으면 된다.
@@ -624,8 +624,8 @@ export default function WritePage(){
         }
     }
 
-    //file upload 시 지켜야할 법칙
-    //1. POST 방식으로 보낼것
+    //file upload 시 지켜야 할 법칙
+    //1. POST 방식으로 보낼 것
     //2. enctype=multipart/form-data 지정할 것
     const save = async function(){
        let formData =  new FormData();
@@ -709,10 +709,10 @@ import Link from "next/link";
 export default function DetailPage({params}){
 
     const[info, setInfo] = useState({}); // 글에 대한 정보
-    const[photos, setPhotos] = useState([]); // 사진 정보 들
+    const[photos, setPhotos] = useState([]); // 사진 정보들
 
     useEffect(function(){
-        //slug로 부터 받아온 idx를 이용해 게시판글 가져오기
+        //slug로부터 받아온 idx를 이용해 게시판글 가져오기
         params.then(({slug}) => {
             console.log(slug);
             getDetail(slug);
@@ -726,7 +726,7 @@ export default function DetailPage({params}){
         const ip = 'http://localhost';
 
         // http://{server IP}/detail/{id}/{idx}
-        // 글 번호와 사용자 id를 함꼐 보내고, 토큰으로 인증합니다.
+        // 글 번호와 사용자 id를 함께 보내고, 토큰으로 인증합니다.
         // 서버는 이 글을 볼 권한이 있는지 확인한 뒤 응답한다.
         let {data} = await axios.get(`${ip}/detail/${id}/${idx}`, {headers:{Authorization:token}});
 
@@ -825,8 +825,8 @@ export default function DetailPage({params}){
 #### JSX와 JS를 나눠서 쓰는 이유는 뭘까?
 - Next.js에서는 기능상 차이가 없다.
 - 차이는 문법이 아닌 관례와 도구 설정에 있다.
-- 이전에는 빌드 시 어떤 파일에 JSX가 들어 있으니 변환해달라고 알려줘야 했고 그 표시가 '.jsx' 확장자 였지만 지금은 Next.js가 전부 통일하게 처리하도록 미리 설정해두고 있다. 그래서 확장자를 가리지 않는다.
+- 이전에는 빌드 시 어떤 파일에 JSX가 들어 있으니 변환해달라고 알려줘야 했고 그 표시가 '.jsx' 확장자였지만 지금은 Next.js가 전부 동일하게 처리하도록 미리 설정해두고 있다. 그래서 확장자를 가리지 않는다.
 - 그럼 왜 여전히 나눠 쓸까?
   1. 파일 성격을 이름만 보고 구분하기 위해
   2. 에디터/도구가 더 잘 알아본다.
-  3. 일부 도구에서는 아직 구분해서 변환 함.
+  3. 일부 도구에서는 아직 구분해서 변환함.

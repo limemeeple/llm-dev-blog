@@ -10,6 +10,7 @@ weight: 4
 #### CSS 속성 상속
 - 미디어 쿼리 외부 영역에 있는 CSS 속성을 상속 받음.
 - 만약 상속을 받지 않고자 하면 속성값으로 none 입력
+
 [실습코드]
 ```
 <!DOCTYPE html>
@@ -52,19 +53,19 @@ weight: 4
 ### JavaScript 문법
 
 ```
-var fruit;         //변수 선업
+var fruit;         //변수 선언
 fruit = "apple";   //변수 초기화
 var fruit = "apple"; // 변수 선언 및 초기화
 ```
 - 변수 선언 : 데이터를 담을 공간을 생성하는 것
 - 변수 초기화 : 생성된 변수에 데이터를 전달하는 것
-- 주석으로 된 변수 초기화 부분에서 'fruit'는 변수명, 'apple'은 데이터 다.
+- 주석으로 된 변수 초기화 부분에서 'fruit'는 변수명, 'apple'은 데이터다.
 
 ```
 var fruit = "apple";
 fruit = "banana";
 ```
-- 변수 'fruit'의 데이터는 변경할대 변수는 이미 선언 되었으므로 var 키워드를 다시 작성할 필요가 없다.
+- 변수 'fruit'의 데이터를 변경할 때 변수는 이미 선언 되었으므로 var 키워드를 다시 작성할 필요가 없다.
 
 ```
 console.log();
@@ -115,7 +116,7 @@ var func1 = function(){
 func1(); //함수 호출
 ```
 - 함수 생성 : function 키워드를 사용하여 생성.
-- 함수 호출 : 함수 안에 있는 코드를 실행히시키고, 그 결과를 반환
+- 함수 호출 : 함수 안에 있는 코드를 실행시키고, 그 결과를 반환
 
 ```
 var area = function(width, height)//매개변수{
@@ -391,9 +392,9 @@ console.log(area(10, 20));
         var idx = fruits.indexOf('수박'); //바나나
         console.log('수박이 있는 위치 : ', idx); // -1 <- 더이상 없다.
 
-        // splice() - 원복을 건드린다. 추가/수정/삭제가 모두 가능.
+        // splice() - 원본을 건드린다. 추가/수정/삭제가 모두 가능.
         // x번 인덱스 포함, n개 삭제;
-        fruits.splice(2, 2); //2번 인덱스인 포로를 포함 2개 삭제. 
+        fruits.splice(2, 2); //2번 인덱스인 포도를 포함 2개 삭제. 
         console.log(fruits);
     </script>
 </html>

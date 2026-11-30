@@ -38,7 +38,7 @@ const counterSlicer = createSlice({
 
 export default counterSlicer.reducer;
 ```
-#### [src > redux > stroe.jsx]
+#### [src > redux > store.jsx]
 ```
 // 2. 완성된 slicer를 store에 등록
 import {configureStore} from "@reduxjs/toolkit";
@@ -73,7 +73,7 @@ export default function Layout({children}){
             </head>
             <body>
                 {/*
-                    Context의 Privider와 같은 원리다.
+                    Context의 Provider와 같은 원리다.
                     실제로 react-redux는 내부적으로 Context를 씁니다.
                     layout에 두었으므로 모든 페이지에서 store를 쓸 수 있습니다.
                 */}
@@ -94,7 +94,7 @@ import {useSelector} from "react-redux";
 export default function App(){
 
     // action을 통해 reducer 호출 -> dispatch
-    // dispatch : '이런 일이 일어났다' 고 store에 알라닌 것.
+    // dispatch : '이런 일이 일어났다' 고 store에 알리는 것.
     // store가 type을 보고 어떤 reducer를 실행할지 찾아간다.
     const upHit = function (){
         store.dispatch({type:'counter/increment'});
@@ -107,7 +107,7 @@ export default function App(){
     // 구독
     // useSelector : store에 등록된 모든 slice의 state 정보를 가져온다.
     // 전달한 함수가 반환하는 값이 바뀔 때만 이 컴포넌트가 재렌더링 된다.
-    // 그래서 state 전체가 아니라 필요한 부분만 골라 반환하는 게 중요한다.
+    // 그래서 state 전체가 아니라 필요한 부분만 골라 반환하는 게 중요하다.
     let count = useSelector((state) => {
         console.log(state);
         return state.counter.value;
@@ -139,7 +139,7 @@ export default function App(){
         화면에 새 숫자 표시
 ```
 - 데이터가 한 방향으로만 흐른다.
-- 상태가 바뀌는 통로가 dispatch 하나뿐이라 추척하기 쉽다.
+- 상태가 바뀌는 통로가 dispatch 하나뿐이라 추적하기 쉽다.
 
 #### [Context와 Redux의 비교]
 |  | Context | Redux |
@@ -149,7 +149,7 @@ export default function App(){
 |구독단위|Context 전체|selector가 고른 값만|
 |추적|어려움|DevTools로 전부 기록|
 |코드량|적음|많음|
-- Redux가 번거로워 보이지만, 상태가 언제 왜 바뀌었는지 전부 기록에 남는다는게 큰 장점이다.
+- Redux가 번거로워 보이지만, 상태가 언제 왜 바뀌었는지 전부 기록에 남는다는 게 큰 장점이다.
 
 --------
 ### jest
@@ -227,10 +227,10 @@ describe("사칙연산 통합 테스트(정상, 에러)", function (){
 })
 
 /*
-    toBe() : 숫자, 문자, 블리언 타입의 값이 일치.
+    toBe() : 숫자, 문자, 불리언 타입의 값이 일치.
     toEqual() : 객체나 배열의 일치
     toContain() : 배열이나 문자열 내에 특정 값 포함 여부
-    toMatch() : 문자열이 지정된 정규표현식 매턴에 일치하는지
+    toMatch() : 문자열이 지정된 정규표현식 패턴에 일치하는지
     toThrow() : 특정 에러가 발생하는지 여부
  */
 ```
@@ -238,7 +238,7 @@ describe("사칙연산 통합 테스트(정상, 에러)", function (){
 ```
 /*
     1. JEST 설치 : npm install -D jest jest-environment-jsdom
-    2. jext.config.js 설정
+    2. jest.config.js 설정
     3. package.json 에 test script 추가
     4. 모듈작성(테스터블 하게)
     5. 테스트코드 작성
@@ -325,7 +325,7 @@ export default function App(){
     return(
         <div>
             <input type={"number"} name={"su1"} value={result.su1} onChange={setVal}/>
-            {/* select는 value 없이 onChange만 있어서 비제어 컴포넌트 이다. */}
+            {/* select는 value 없이 onChange만 있어서 비제어 컴포넌트이다. */}
             <select name={"oper"} onChange={setVal}>
                 <option value={"+"}>+</option>
                 <option value={"-"}>-</option>
@@ -415,7 +415,7 @@ describe('사칙연산 UI 테스트', function(){
 import {error} from "next/dist/build/output/log";
 
 // 순수 함수 : 같은 입력에 항상 같은 출력, 바깥에 영향 없음.
-// 컴포넌트에서 분리해둔 덕분에 화면 없이 함수만 테스트 할 수 있다.
+// 컴포넌트에서 분리해둔 덕분에 화면 없이 함수만 테스트할 수 있다.
 export function plus(a,b){
     return a + b;
 }
@@ -448,8 +448,8 @@ export function divide(a,b){
     1. JEST 설치 : npm install -D jest jest-environment-jsdom
     2. React-Test-Library 설치
     npm install -D @testing-library/react @testing-library/dom @testing-library/jest-dom @testing-library/user-event
-    3. jest.confing.js 설정
-    4. jest.setup.js설정(test에서만 쓸 환경설정)
+    3. jest.config.js 설정
+    4. jest.setup.js 설정(test에서만 쓸 환경설정)
     5. package.json에 test script 추가
     6. 모듈 작성(테스트를 하게)
     7. 테스트 코드 작성
@@ -555,11 +555,12 @@ export default function App(){
 - RTL = React Testing Library.
 - Jest와 RTL의 역할 분담
   - 둘은 경쟁 관계가 아니라 한 세트이다.
+
   |  |담당|이 코드에서|
   |---|---|---|
-  |Jest|테스트를 찾아 실행하고 결과를 판정|descrive, test, expect|
+  |Jest|테스트를 찾아 실행하고 결과를 판정|describe, test, expect|
   |RTL|React를 화면에 그리고 요소를 찾아줌|render, screen, userEvent|
-  - Jest만으로 화면을 띄울 수 없다. Jest는 그냥 함수를 실행하는 도구라서 React가 뭔지 모르다. 이때 다리를 연결해 주는게 RTL이다.
+  - Jest만으로 화면을 띄울 수 없다. Jest는 그냥 함수를 실행하는 도구라서 React가 뭔지 모른다. 이때 다리를 연결해 주는게 RTL이다.
   ```
     test("더하기 테스트", async () => { // <- Jest가 이 테스트를 실행
         render(<App/>);               // <- RTL이 컴포넌트를 DOM에 그림

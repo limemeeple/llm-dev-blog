@@ -60,7 +60,7 @@ inline 속성을 가진 &lt;a&gt; 태그가 block 으로 변경
 
 #### float 과 clear
 [float]
-- 선택된 요소를 왼쪽 끝 혹승ㄴ 오른쪽 끝에 정렬 시키고자 할때 사용.
+- 선택된 요소를 왼쪽 끝 혹은 오른쪽 끝에 정렬 시키고자 할때 사용.
 - 레이어가 겹치지 않는 상태로 왼쪽에서 부터 정렬시키고 싶은 경우 float:left;를 연속적으로 입력
 
 [clear]
@@ -135,7 +135,7 @@ inline 속성을 가진 &lt;a&gt; 태그가 block 으로 변경
 <body>
 
 
-  <!--2026.07.28 불필요한 내용이므로 주석 처리(황순현)-->
+  <!--2026.07.28 불필요한 내용이므로 주석 처리-->
   <!--<div class="left"></div>-->
   <!--<div class="right"></div>-->
   
@@ -160,7 +160,7 @@ inline 속성을 가진 &lt;a&gt; 태그가 block 으로 변경
 ![alt text](../img/float_img.png)
 
 #### 브라우저와 공간 사이의 공백 제거하기
-- &lt;html&gt;과 &lt;body&gt;태그는margin과 padding 값을 가지므로 초기화를 해줘야 함.
+- &lt;html&gt;과 &lt;body&gt;태그는 margin과 padding 값을 가지므로 초기화를 해줘야 함.
 - 혹은 *로 모든 html에 적용.
 
 [지금까지 배운걸 가지고 실습]
@@ -259,7 +259,7 @@ inline 속성을 가진 &lt;a&gt; 태그가 block 으로 변경
             </article>
 
         </main>
-        <!--art + shift + f로 코드 정렬 가능-->
+        <!--alt + shift + f로 코드 정렬 가능-->
         <footer id="footer">
 
             <div class="copyright">
@@ -462,13 +462,14 @@ a{
 ```
 
 ### Transition
-#### property, duration, timing-fuction, delay 
+#### property, duration, timing-function, delay 
 - property : 효과를 적용하고자 하는 css 속성.
 - duration : 효과가 나타나는데 걸리는 시간.
 - timing-function : 효과의 속도 linear은 '일정하게'라는 의미
 - delay : 특정 조건 하에서 효과 발동 1s는 '1초 후'라는 의미
 #### 가상선택자:hover
 - css에서 미리 만들어 놓은 클래스. **마우스를 올렸을때**라는 조건
+
 [실습 코드]
 ```
 <!DOCTYPE html>
@@ -496,7 +497,7 @@ a{
           ease-out : 빠르게 -> 천천히(감속)
           ease-in-out : 천천히 -> 빠르게 -> 천천히(출발 도착에 더 강조)
           linear : 일정한속도
-          cubic-bezier : 배치에 공선을 이용한 애니메이션
+          cubic-bezier : 베지에 곡선을 이용한 애니메이션
           cubic-bezier(p1, p2, p3, p4)
         */
         transition-delay: 10ms;
@@ -519,6 +520,7 @@ a{
 ### Animation
 - animation-iteration-count : 애니메이션 반복 횟수.
 - animation-direction : 애니메이션 진행 방향.
+
 [실습코드]
 ```
 <!DOCTYPE html>
@@ -610,7 +612,8 @@ a{
 ```
 ### 본문과 메뉴 영역 애니메이션
 - 메뉴 영역에 마우스를 올렸을 때 색상이 변하도록 하기
-- 본문 영역에 마우스 를 올렸을 때 색상이 변하도록 하기
+- 본문 영역에 마우스를 올렸을 때 색상이 변하도록 하기
+
 [실습코드-html]
 ```
 <!DOCTYPE html>
@@ -706,7 +709,7 @@ a{
             </article>
 
         </main>
-        <!--art + shift + f로 코드 정렬 가능-->
+        <!--alt + shift + f로 코드 정렬 가능-->
         <footer id="footer">
 
             <div class="copyright">
@@ -917,7 +920,7 @@ a{
 *변경 사항 및 설명은 css 실습 코드에 주석 참조.
 
 ### 미디어 쿼리 소개
-- 미디어 쿼리란 PC뿐만 아니라 모바일과 태블릿에도 대응 되는 웹사이틑 만들기 위해 사용.
+- 미디어 쿼리란 PC뿐만 아니라 모바일과 태블릿에도 대응 되는 웹사이트를 만들기 위해 사용.
 - 모바일에 대응되는 반응형 또는 적응형 웹사이트를 만들 때 사용되는 CSS 구문
 
 ```
@@ -931,7 +934,7 @@ a{
         
     }
 ```
-- min-width와 max-width로 브라우저 가록폭 설정.
+- min-width와 max-width로 브라우저 가로폭 설정.
 - 위 코드는 가로폭이 최소 320px, 최대 800px 되었을 경우, 중괄호 안의 css 속성으로 대체하겠다는 의미
 
 #### viewport
@@ -941,7 +944,7 @@ a{
 - **미디어 쿼리가 제대로 작동하지 않는 문제**가 발생할 수 있으므로 **viewport**로 너비와 배율을 설정해야 모바일 디바이스에서 **의도한**화면을 볼 수 있음.
 - 다양한 디지털 기기의 화면 상에 표시되는 영역을 의미 너비와 배율을 설정할 때 사용하는 메타 태그의 속성 중 하나.
 - width=device-width : viewport의 가로폭 = 디바이스의 가로폭
-- initial-scale=1.0 : 비율은 항살 1.0
+- initial-scale=1.0 : 비율은 항상 1.0
 
 [실습코드]
 ```

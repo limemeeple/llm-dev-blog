@@ -9,17 +9,18 @@ weight: 7
 ---
 ### let, const
 - 'var'이 아닌 다른 키워드로도 변수 선언이 가능한데, 'let', 'const'를 사용하면 된다.
-- 'let'키워드는 값이 변경 가능한 변수를 선엄하는 키워드이다. 따라서 선언과 초기화를 동시에 하지 않아도 된다.
-- 'const'키워드는 값의 변경이 불간으한 변수를 선언하는 키워드이다. 따라서 선언과 초기화를 모조건 동시에 해야한다.
+- 'let'키워드는 값이 변경 가능한 변수를 선언하는 키워드이다. 따라서 선언과 초기화를 동시에 하지 않아도 된다.
+- 'const'키워드는 값의 변경이 불가능한 변수를 선언하는 키워드이다. 따라서 선언과 초기화를 무조건 동시에 해야한다.
 
 ### var VS let, const
-- 변수 선언 시에는 무조건 'let' 혹은 'const'를 사용하는것을 추천.
+- 변수 선언 시에는 무조건 'let' 혹은 'const'를 사용하는 것을 추천.
 - 이유는 'var' 키워드로는 변수 중복 선언이 허용된다. 반면 'let', 'const'는 변수 중복 선언 시 에러가 발생한다.
 
 
 ### 스코프(Scope)
 - 스코프란 변수를 참조할 수 있는 유효 범위를 의미한다.
-- 스코프는 크게 전역 스코프와 지역 스코프로 나뉘다.
+- 스코프는 크게 전역 스코프와 지역 스코프로 나뉜다.
+
 |종류|설명|
 |---|---|
 |전역 스코프|가장 바깥의 코드 영역|
@@ -32,7 +33,7 @@ weight: 7
 |블록 레벨 스코프|함수 내부 및 코드 블록 내부 둘 다 지역 스코프로 인정|
 
 ### 함수 레벨 스코프 - var
-- 'var' 키워드는 함수 레벨 스코프를 지원하므로, if문ㄴ 내부의 변수 'b'는 전역 변수가 된다.
+- 'var' 키워드는 함수 레벨 스코프를 지원하므로, if문 내부의 변수 'b'는 전역 변수가 된다.
 
 ### 블록 레벨 스코프 - let, const
 - 반면 'let', 'const' 키워드는 블록 레벨 스코프를 지원하므로, if문 내부의 변수 'b'는 지역 변수가 된다.
@@ -173,7 +174,7 @@ weight: 7
         // 차이점1 : this 가 이벤트를 당한 당사자가 아닌 window
         document.getElementById('btn').addEventListener('click',evt=>console.log(this));
 
-        // 차이점2 : hositing 지원이 되지 않는다.
+        // 차이점2 : hoisting 지원이 되지 않는다.
         hositing();
         function hositing(){
             console.log('hoist : 끌어 올려지다.');
@@ -316,12 +317,12 @@ console.log(rest);  // { city: 'New York', contact: {email: 'john@elice.io', pho
             city:'서울'
         };
 
-        // 전통적방식 으로 이름과 나이 출력
+        // 전통적 방식으로 이름과 나이 출력
         const name = user.name;
         const age = user.age;
         console.log(name,age);
 
-        // 객체서 필요한것만 분해해서 가져다 쓴다.
+        // 객체에서 필요한 것만 분해해서 가져다 쓴다.
         // 규칙: 속성명(키) 가 변수명이 되어야 한다.
         //const {name,city} = user;
         // 이름이 겹칠 경우 임시 이름을 지어줄 수 있다.
@@ -335,7 +336,7 @@ console.log(rest);  // { city: 'New York', contact: {email: 'john@elice.io', pho
             city:'NewYork',
             contact:{
                 email:'Jhone@elice.io',
-                phone:'02-6954-1105'
+                phone:'02-1234-1111'
             }
         };
 
@@ -364,8 +365,8 @@ console.log(rest);  // { city: 'New York', contact: {email: 'john@elice.io', pho
     </script>
 </html>
 ```
-- 배열 또한 구조 분핼 할당을 할 수 있다. 이때 변수의 이름은 원하는 대로 설정할 수 있다.
-- 배열에서도'...'를 사용해 나머지 값을 배열 형태로 할당할 수 있다. -> Rest Syntax
+- 배열 또한 구조 분해 할당을 할 수 있다. 이때 변수의 이름은 원하는 대로 설정할 수 있다.
+- 배열에서도 '...'를 사용해 나머지 값을 배열 형태로 할당할 수 있다. -> Rest Syntax
 [실습코드]
 ```
 <!DOCTYPE html>
@@ -473,7 +474,7 @@ console.log(rest);  // { city: 'New York', contact: {email: 'john@elice.io', pho
 </html>
 ```
 ### 구조 분해 할당 + Rest 문법 + Spread 문법 
-- 구조 분핼 할당과 Rest 문법, Spread 문법을 활용하면 특정 프로퍼티의 값만 바꾼 복사된 객체를 생성하는 로직을 구현할 수 있다.
+- 구조 분해 할당과 Rest 문법, Spread 문법을 활용하면 특정 프로퍼티의 값만 바꾼 복사된 객체를 생성하는 로직을 구현할 수 있다.
 ```
 const person = {
     name: 'John',
@@ -489,7 +490,7 @@ function copyPersonWithNewName(person, newName) {
     }
 }
 
-copyPersonWithNewName(person, "Hellobit"); // { name: 'Hellobit', age: 30, city: 'New Yotk'}
+copyPersonWithNewName(person, "Hellobit"); // { name: 'Hellobit', age: 30, city: 'New York'}
 ```
 ### 템플릿 리터럴
 - 문자열 내부에 변수나 표현식을 포함해야 할 때, ``백틱 기호와 '${}'를 이용하여 편리하게 문자열을 작성할 수 있다.
@@ -590,7 +591,7 @@ console.log(doubled); // [2, 4, 6, 8, 10]
 - 'filter'는 배열의 각 요소에 대해 특정 조건을 만족하는 요소를 모아 새로운 배열을 반환한다.
 - 콜백 함수에는 각 차례의 배열요소와 해당 요소의 인덱스 값이 인수로 전달 된다.
 - 콜백 함수는 조건의 결과를 boolean 값으로 반환 해야 한다.
-- 원 래 배열의 값은 변경되지 않는다.
+- 원래 배열의 값은 변경되지 않는다.
 ```
 const numbers = [1, 2, 3, 4, 5];
 
@@ -601,7 +602,7 @@ console.log(evenNumbers); // [2, 4]
 
 #### reduce
 - 'reduce'는 배열의 각 요소에 대해 콜백 함수를 호출하여 누적된 결과를 반환한다.
-- 두 번째 인수로 초긱값을 지정할 수 있다.
+- 두 번째 인수로 초기값을 지정할 수 있다.
 - 콜백 함수에는 이전 단계까지의 누적 값과 현재 요소 값이 인수로 전달된다.
 - 콜백 함수는 누적 값과 현재 요소 값으로 계산한 결과를 반환 해야 한다.
 ```
