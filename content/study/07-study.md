@@ -629,7 +629,7 @@ console.log(sum); // 15
     </body>
     <script>
         const info_list = [
-            {id:1,name:'김지훈',grade:'A',score:95},
+            {id:1,name:'홍길동',grade:'A',score:95},
             {id:2,name:'이지훈',grade:'C',score:70},
             {id:3,name:'박지훈',grade:'B',score:82},
             {id:4,name:'나지훈',grade:'A',score:93},

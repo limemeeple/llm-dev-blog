@@ -1,6 +1,6 @@
 ---
 title: "19. LangChain 2"
-date: 2026-09-08
+date: 2026-09-16
 draft: false
 tags: ["langchain", "agent", "tool"]
 categories: ["STUDY"]

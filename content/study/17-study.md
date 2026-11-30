@@ -636,7 +636,7 @@ from sqlalchemy.orm import sessionmaker
 id = '아이디'
 # 비밀번호에 @가 들어가 있으면 host 앞의 @ 와 혼동이 생긴다.
 pw = quote_plus('비밀번호') # @ 같은 특수문자를 '' 처럼 문자열로 취급하게 함
-# user@pass@localhost:3306 -> 'user@pass'@localhost:3306
+# my@pw@localhost:3306 -> 'my@pw'@localhost:3306 (비밀번호의 @ 를 주소의 @ 로 착각한다)
 host = '서버주소'
 port = 3306
 database = 'mydb'

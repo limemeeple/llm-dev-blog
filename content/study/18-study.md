@@ -1,6 +1,6 @@
 ---
 title: "18. LangChain 1"
-date: 2026-09-07
+date: 2026-09-12
 draft: false
 tags: ["langchain", "ollama", "streaming"]
 categories: ["STUDY"]
